@@ -22,4 +22,12 @@ response = requests.get(
     params=params
 )
 
-print(response.status_code)
+data = response.json()
+
+deals = data["list"]
+
+for deal in deals:
+    print(f"{deal['title']} - Price: {deal['deal']['price']} kr (Regular: {deal['deal']['regular']} kr, -{deal['deal']['cut']}% off)")
+
+
+print(deal["deal"].keys())
